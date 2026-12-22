@@ -1,8 +1,12 @@
+
 services:
   app:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-v1}
+    image: deployment-app:${APP_VERSION:-v1}
     container_name: deployment-app
     ports:
       - "8080:80"
