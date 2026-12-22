@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: deployment-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
